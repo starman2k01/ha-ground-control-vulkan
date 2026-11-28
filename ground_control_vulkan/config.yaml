@@ -1,0 +1,36 @@
+name: Kiosk Satellite Ground Control (Vulkan)
+version: "2026.11.18-vulkan"
+slug: ground_control_vulkan
+description: "Unofficial. Runs the upstream Ground Control Vulkan image on an AMD GPU, with the GPU passed into the container."
+url: https://github.com/jxlarrea/kiosk-satellite-ground-control
+arch:
+  - amd64
+image: ghcr.io/jxlarrea/kiosk-satellite-ground-control
+init: false
+startup: application
+boot: auto
+host_network: true
+hassio_api: true
+homeassistant_api: true
+ingress: true
+ingress_port: 10900
+ingress_panel: true
+panel_icon: mdi:satellite-uplink
+panel_title: Ground Control (Vulkan)
+watchdog: http://[HOST]:[PORT:10900]/health
+devices:
+  - /dev/dri/renderD128
+map:
+  - type: app_config
+    read_only: false
+options:
+  model: auto
+  threads: 0
+  keep_days: 7
+  keep_audio: true
+schema:
+  model: list(auto|accurate|light)
+  threads: int(0,8)
+  keep_days: int(1,90)
+  keep_audio: bool
+  mdns_address: match(^(\d{1,3}\.){3}\d{1,3}$)?
