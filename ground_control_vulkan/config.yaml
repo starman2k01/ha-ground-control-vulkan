@@ -1,5 +1,5 @@
 name: Kiosk Satellite Ground Control (Vulkan)
-version: "2026.11.18-vulkan"
+version: "2026.11.19-vulkan"
 slug: ground_control_vulkan
 description: "Unofficial. Runs the upstream Ground Control Vulkan image on an AMD GPU, with the GPU passed into the container."
 url: https://github.com/jxlarrea/kiosk-satellite-ground-control
